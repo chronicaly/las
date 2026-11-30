@@ -1,0 +1,31 @@
+configurations { productionMods { transitive = false } }
+dependencies {
+    productionMods "net.fabricmc.fabric-api:fabric-api:${project.ext.portApi}"
+    productionMods "maven.modrinth:in-game-account-switcher:${project.ext.portIas}"
+}
+def shipped = tasks.named(project.ext.portObfuscated ? 'remapJar' : 'jar')
+def prodType = plugins.getPlugin(project.ext.portObfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom').class.classLoader.loadClass('net.fabricmc.loom.task.prod.ClientProductionRunTask')
+tasks.register('portSmoke', prodType) {
+    dependsOn shipped
+    def target = project.ext.portTarget
+    def game = project.file("../build/verification/${target}/game")
+    runDir = game
+    mods.setFrom(shipped.flatMap { it.archiveFile }, configurations.productionMods)
+    jvmArgs.add('-Xmx2G')
+    programArgs.addAll('--width', '800', '--height', '540')
+    if (new File(game, 'saves/PortLanding/level.dat').isFile()) {
+        programArgs.addAll('--quickPlaySingleplayer', 'PortLanding')
+    } else {
+        jvmArgs.add('-Dliveswitcher.createFixture=true')
+    }
+    outputs.upToDateWhen { false }
+    doFirst {
+        game.mkdirs()
+        new File(game, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\nsoundCategory_ui:0.0\nsoundCategory_master:0.0\nrenderDistance:5\nsimulationDistance:5\n'
+        new File(game, 'result.txt').delete()
+    }
+    doLast {
+        def result = new File(game, 'result.txt')
+        if (!result.exists() || result.text != 'PASS') throw new GradleException(result.exists() ? result.text : 'Game exited before verification completed')
+    }
+}

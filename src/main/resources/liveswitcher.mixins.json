@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "me.xchro.liveswitcher.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AutomationKeyAccessor", "ConnectionMixin", "IasLibraryMixin", "MultiCommonListenerMixin",
+    "MultiFabricNetworkingMixin", "MultiGuiMixin", "MultiLevelExtractorMixin", "MultiLevelLoadMixin",
+    "MultiLoginMixin", "MultiMinecraftAccess", "MultiMinecraftMixin", "MultiOptionsAccess",
+    "MultiParticleMixin", "MultiSoundMixin", "PauseMenuMixin", "MultiVoiceMixin", "MultiWorldMapMixin",
+    "MultiMinimapMixin", "PlayListenerMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

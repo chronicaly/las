@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"liveswitcher_smoke","version":"1","name":"Live Account Switcher smoke test","environment":"client","entrypoints":{"client":["me.xchro.liveswitcher.SessionSmoke"]}}

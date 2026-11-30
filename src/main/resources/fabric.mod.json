@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "liveswitcher",
+  "version": "${version}",
+  "name": "Live Account Switcher",
+  "description": "Keep multiple Minecraft accounts connected and switch between them with one key.",
+  "environment": "client",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "authors": ["chronicaly"],
+  "contact": {"sources": "https://github.com/chronicaly/las", "issues": "https://github.com/chronicaly/las/issues"},
+  "entrypoints": { "client": ["me.xchro.liveswitcher.LiveSwitcher"] },
+  "mixins": ["liveswitcher.mixins.json"],
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "26.3", "java": ">=25", "fabric-api": ">=0.166.2", "ias": "9.0.8" }
+}

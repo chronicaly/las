@@ -1,0 +1,15 @@
+{
+  "1.21":    {"api":"0.102.0+1.21",    "ias":"RQG6VufY", "iasVersion":"9.0.1"},
+  "1.21.1":  {"api":"0.116.18+1.21.1", "ias":"TvdB7Zj5", "iasVersion":"9.0.8"},
+  "1.21.3":  {"api":"0.114.1+1.21.3",  "ias":"FUOvfZw4", "iasVersion":"9.0.8"},
+  "1.21.4":  {"api":"0.119.4+1.21.4",  "ias":"DFnR0F1x", "iasVersion":"9.0.8"},
+  "1.21.5":  {"api":"0.128.2+1.21.5",  "ias":"44wmEU97", "iasVersion":"9.0.8"},
+  "1.21.6":  {"api":"0.128.2+1.21.6",  "ias":"KivgCS5t", "iasVersion":"9.0.4"},
+  "1.21.7":  {"api":"0.129.0+1.21.7",  "ias":"Fs2YTzMh", "iasVersion":"9.0.4"},
+  "1.21.8":  {"api":"0.136.1+1.21.8",  "ias":"VEtt6jT2", "iasVersion":"9.0.8"},
+  "1.21.10": {"api":"0.138.4+1.21.10", "ias":"KWFMOHFT", "iasVersion":"9.0.8"},
+  "1.21.11": {"api":"0.141.6+1.21.11", "ias":"MwO8YI2m", "iasVersion":"9.0.8"},
+  "26.1.2":  {"api":"0.155.3+26.1.2",  "ias":"A1mL7Jnq", "iasVersion":"9.0.8"},
+  "26.2":    {"api":"0.158.0+26.2",    "ias":"GseYYTDa", "iasVersion":"9.0.8"},
+  "26.3":    {"api":"0.166.2+26.3",    "ias":"oS3Q4s88", "iasVersion":"9.0.8"}
+}

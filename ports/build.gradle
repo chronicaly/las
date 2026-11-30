@@ -1,0 +1,57 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.18.2' apply false
+}
+
+def target = providers.gradleProperty('target').get()
+def spec = new groovy.json.JsonSlurper().parse(file('targets.json'))[target]
+if (!spec) throw new GradleException("No IAS release configured for Minecraft ${target}")
+def verification = providers.gradleProperty('verifyPort').isPresent()
+def obfuscated = target.startsWith('1.')
+apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+version = "0.1.1+${target}"
+group = 'me.xchro'
+base { archivesName = 'live-account-switcher' }
+layout.buildDirectory.set(file("../build/${verification ? 'verification' : 'ports'}/${target}"))
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    mavenCentral()
+}
+def modConfiguration = obfuscated ? 'modImplementation' : 'implementation'
+dependencies {
+    minecraft "com.mojang:minecraft:${target}"
+    if (obfuscated) mappings loom.officialMojangMappings()
+    add(modConfiguration, 'net.fabricmc:fabric-loader:0.20.1')
+    add(modConfiguration, "net.fabricmc.fabric-api:fabric-api:${spec.api}")
+    add(modConfiguration, "maven.modrinth:in-game-account-switcher:${spec.ias}")
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+tasks.withType(JavaCompile).configureEach { options.release = obfuscated ? 21 : 25; options.encoding = 'UTF-8' }
+
+def sources = layout.buildDirectory.dir('sources/main')
+def generate = tasks.register('generateVersionSources', Exec) {
+    inputs.property('verification', verification)
+    inputs.dir('../src/main')
+    inputs.dir('templates')
+    inputs.files('generate.py', 'variants.py', 'targets.json')
+    outputs.dir(sources)
+    commandLine providers.gradleProperty('python').orElse('python').get(), 'generate.py', target, sources.get().asFile, verification.toString()
+}
+sourceSets.main.java.setSrcDirs([sources.get().dir('java')])
+sourceSets.main.resources.setSrcDirs([sources.get().dir('resources')])
+compileJava.dependsOn generate
+processResources.dependsOn generate
+jar { from('../NOTICE', '../LICENSE') }
+
+tasks.register('inspectClasspath') {
+    doLast { new File(layout.buildDirectory.get().asFile, 'classpath.txt').with { parentFile.mkdirs(); text = sourceSets.main.compileClasspath.asPath } }
+}
+
+ext.portTarget = target
+ext.portApi = spec.api
+ext.portIas = spec.ias
+ext.portObfuscated = obfuscated
+if (verification) apply from: 'smoke.gradle'
